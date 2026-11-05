@@ -1,299 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SSVS Associates | AI-Powered CA Practice & Client Portal</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-            }
-          }
-        }
-      }
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSVS Associates Tax & Audit Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="bg-brand-600 text-white p-2 rounded-xl">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <span class="text-xl font-bold tracking-tight text-slate-900">SSVS Associates</span>
-          <span class="block text-xs font-semibold text-brand-600 uppercase tracking-wider">Tax & Audit Suite</span>
-        </div>
-      </div>
-      <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
-        <a href="#features" class="hover:text-brand-600 transition">Features</a>
-        <a href="#client-portal" class="hover:text-brand-600 transition">Client Portal</a>
-        <a href="#security" class="hover:text-brand-600 transition">Security & Roles</a>
-        <a href="#reports" class="hover:text-brand-600 transition">Office Analytics</a>
-      </nav>
-      <div class="flex items-center gap-4">
-        <button onclick="toggleModal()" class="text-sm font-semibold text-slate-700 hover:text-brand-600 px-4 py-2 transition">Client OTP Login</button>
-        <a href="#contact" class="text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl transition shadow-sm hover:shadow">Request Demo</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="py-20 lg:py-28 px-6 bg-gradient-to-b from-white via-indigo-50/30 to-slate-50">
-    <div class="max-w-7xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 bg-brand-50 border border-brand-100 px-4 py-1.5 rounded-full text-brand-700 text-xs font-semibold uppercase tracking-wider mb-6">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> Next-Gen AI Practice Management for Chartered Accountants
-      </div>
-      <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto">
-        Automate Practice Management & Client Service with SSVS Associates AI
-      </h1>
-      <p class="mt-6 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-        Empower your CA office with AI-powered WhatsApp support, automated recurring tax tasks (GST, ITR), secure OTP client portals, and multi-entity billing.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="#features" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-xl font-bold text-base transition shadow-lg hover:shadow-indigo-200">Explore Platform Features</a>
-        <button onclick="toggleModal()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-8 py-4 rounded-xl font-bold text-base transition">Access Client Portal</button>
-      </div>
-
-      <!-- Hero Metrics Card Grid -->
-      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto text-left">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-brand-600 font-bold text-2xl mb-1">WhatsApp AI</div>
-          <p class="text-xs text-slate-500 font-medium">Instant automated client query responses</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-brand-600 font-bold text-2xl mb-1">Auto-Tasks</div>
-          <p class="text-xs text-slate-500 font-medium">Automated GSTR-3B & ITR task generation</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-brand-600 font-bold text-2xl mb-1">OTP Access</div>
-          <p class="text-xs text-slate-500 font-medium">Secure client document upload & download</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-brand-600 font-bold text-2xl mb-1">2FA Security</div>
-          <p class="text-xs text-slate-500 font-medium">Role-based firm dashboard control</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features Grid Section -->
-  <section id="features" class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Built Specific to SSVS Associates Operations</h2>
-      <p class="mt-4 text-slate-600">Streamline client communications, task tracking, multi-entity billing, and compliance lifecycle.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <!-- 1. WhatsApp AI Assistant -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="bot" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">WhatsApp AI Assistant</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Provide 24/7 automated support to your clients via an intelligent WhatsApp AI assistant that handles common queries instantly.</p>
-      </div>
-
-      <!-- 2. Autotask Creation -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="repeat" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Autotask Creation</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Automate recurring task generation for monthly/quarterly filings like GSTR-3B, GSTR-1, ITR, and TDS compliance.</p>
-      </div>
-
-      <!-- 3. Reminders & Notifications -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="bell" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">SMS, WhatsApp & Email Alerts</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Send single or bulk automated reminders and due-date notifications to clients via SMS, Email, and WhatsApp.</p>
-      </div>
-
-      <!-- 4. Client Website & OTP Login -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-indigo-100 text-brand-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="globe" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Branded Client Portal</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Give clients direct access to their historical filings, notices, and pending deliverables through secure OTP authentication.</p>
-      </div>
-
-      <!-- 5. Document Management & Uploads -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="folder-up" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Client Document Portal</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Clients can upload pending audit documents and download completed tax files directly through their portal dashboard.</p>
-      </div>
-
-      <!-- 6. DSC Management -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="key" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">DSC Management</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Manage your clients' Digital Signature Certificate (DSC) inventory, location tracking, and expiry alerts systematically.</p>
-      </div>
-
-      <!-- 7. Invoicing & Multi Billing Entity -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="receipt" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Invoices & Multi Billing Entity</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Create tax invoices and payment receipts across multiple billing entities and deliver them instantly to clients.</p>
-      </div>
-
-      <!-- 8. Office Reports & Analytics -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">In-Depth Office Reports</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Analyze firm operations from the inside with exhaustive reports on task completion rates, fee collections, and staff efficiency.</p>
-      </div>
-
-      <!-- 9. Import Clients Data -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-6">
-          <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Bulk Excel Import</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Migrate your entire client base into the system within minutes using structured Excel sheet uploads.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Security & Team Control Section -->
-  <section id="security" class="py-20 px-6 bg-white border-y border-slate-200">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-md text-xs font-bold uppercase mb-4">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Enterprise Security Standards
-        </div>
-        <h2 class="text-3xl font-bold text-slate-900 mb-6">Granular Team Roles & Two-Factor Protection</h2>
-        <div class="space-y-6">
-          <div class="flex gap-4">
-            <div class="flex-shrink-0 w-10 h-10 bg-brand-50 text-brand-600 rounded-lg flex items-center justify-center font-bold">1</div>
-            <div>
-              <h4 class="font-bold text-slate-900">Two-Factor Authentication (2FA)</h4>
-              <p class="text-sm text-slate-600 mt-1">Protect client financial data with forced multi-factor security verification on every staff login.</p>
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-900 text-white p-2.5 rounded-xl font-bold text-xl tracking-wider shadow-md">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-blue-950 tracking-tight block">SSVS Associates</span>
+                    <span class="text-xs font-semibold text-blue-600 tracking-wide uppercase">Tax & Audit Suite</span>
+                </div>
             </div>
-          </div>
-          <div class="flex gap-4">
-            <div class="flex-shrink-0 w-10 h-10 bg-brand-50 text-brand-600 rounded-lg flex items-center justify-center font-bold">2</div>
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+                <a href="#features" class="hover:text-blue-900 transition">Solutions</a>
+                <a href="#tools" class="hover:text-blue-900 transition">Interactive Portals</a>
+                <a href="#about" class="hover:text-blue-900 transition">About Us</a>
+                <a href="#contact" class="hover:text-blue-900 transition">Contact</a>
+            </nav>
             <div>
-              <h4 class="font-bold text-slate-900">Role-Based Dashboard Permissions</h4>
-              <p class="text-sm text-slate-600 mt-1">Allow or restrict dashboard control for articles, senior CAs, and office managers based on strict role hierarchies.</p>
+                <button onclick="openModal('clientPortalModal')" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-lg font-medium shadow transition flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>Client Portal</span>
+                </button>
             </div>
-          </div>
-          <div class="flex gap-4">
-            <div class="flex-shrink-0 w-10 h-10 bg-brand-50 text-brand-600 rounded-lg flex items-center justify-center font-bold">3</div>
-            <div>
-              <h4 class="font-bold text-slate-900">Customizable Firm Settings</h4>
-              <p class="text-sm text-slate-600 mt-1">Tailor wide-ranging configuration options to match your office workflow, billing types, and notification channels.</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white py-24 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-blue-800/80 border border-blue-500/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-6 shadow-inner">
+                Next-Gen Chartered Accountancy Practice
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-6">
+                Precision Tax, Audit & <span class="text-blue-400">Automated Advisory</span>
+            </h1>
+            <p class="text-lg md:text-xl text-blue-200 max-w-2xl mx-auto mb-10 font-light">
+                Empowering businesses and individuals with secure digital workflows, automated compliance tracking, and instant client portals.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal('clientPortalModal')" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                    Access Client Login <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+                <a href="#tools" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl backdrop-blur transition">
+                    Explore Modules
+                </a>
             </div>
-          </div>
         </div>
-      </div>
+    </section>
 
-      <!-- Security / Settings Preview Graphic -->
-      <div class="bg-slate-900 rounded-2xl p-8 text-white shadow-2xl">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-          <span class="text-xs font-mono text-slate-400">SSVS Associates Security Matrix</span>
-          <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-1 rounded-full border border-emerald-500/20">2FA Active</span>
+    <!-- Interactive Features Grid -->
+    <section id="tools" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Integrated Firm Modules</h2>
+            <p class="text-slate-600 max-w-xl mx-auto">Click any module below to launch the interactive workspace tool instantly in your browser.</p>
         </div>
-        <div class="space-y-4 font-mono text-xs">
-          <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-lg">
-            <span>Partner Level (Full Access)</span>
-            <span class="text-emerald-400">ALL PERMISSIONS</span>
-          </div>
-          <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-lg">
-            <span>Article Assistant (Compliance Only)</span>
-            <span class="text-amber-400">RESTRICTED BILLING</span>
-          </div>
-          <div class="flex justify-between items-center bg-slate-800/50 p-3 rounded-lg">
-            <span>Client Upload Portal</span>
-            <span class="text-indigo-400">OTP AUTHENTICATED</span>
-          </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Card 1: WhatsApp AI Assistant -->
+            <div onclick="openModal('whatsappModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">WhatsApp AI Assistant</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Provide 24/7 automated support to your clients via an intelligent assistant handling common queries instantly.</p>
+                <span class="text-emerald-600 font-semibold text-sm flex items-center">Launch Chat Simulator <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
+            <!-- Card 2: Branded Client Portal -->
+            <div onclick="openModal('clientPortalModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Branded Client Portal</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Give clients direct access to historical filings, notices, and pending deliverables through secure OTP authentication.</p>
+                <span class="text-blue-600 font-semibold text-sm flex items-center">Open Portal Login <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
+            <!-- Card 3: DSC Management -->
+            <div onclick="openModal('dscModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">DSC Management</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Manage your clients' Digital Signature Certificate inventory, physical token locations, and expiry alerts systematically.</p>
+                <span class="text-purple-600 font-semibold text-sm flex items-center">View DSC Inventory <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
+            <!-- Card 4: Client Document Portal -->
+            <div onclick="openModal('docModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Client Document Portal</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Clients can upload pending audit documents and download completed tax returns directly through their dashboard.</p>
+                <span class="text-amber-600 font-semibold text-sm flex items-center">Open Document Vault <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
+            <!-- Card 5: Tax Calendar & Compliance -->
+            <div onclick="openModal('taxCalendarModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Tax Due Date Calendar</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Track upcoming GST, ITR, TDS, and ROC statutory compliance due dates with active countdown alerts.</p>
+                <span class="text-rose-600 font-semibold text-sm flex items-center">Check Tax Schedule <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
+            <!-- Card 6: Invoicing & Billing -->
+            <div onclick="openModal('invoiceModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Invoices & Multi-Billing</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">Create professional tax invoices and payment receipts across multi-entity client portfolios seamlessly.</p>
+                <span class="text-indigo-600 font-semibold text-sm flex items-center">Create Invoice <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
+            </div>
+
         </div>
-      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white py-12 border-t border-blue-900 mt-20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
+            <p>&copy; 2026 SSVS Associates Tax & Audit Suite. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <span class="hover:text-white transition">Privacy Policy</span>
+                <span class="hover:text-white transition">Terms of Service</span>
+                <span class="hover:text-white transition">ICAI Guidelines Compliant</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL POPUPS (Interactive Workspaces) -->
+
+    <!-- 1. Client Portal Modal -->
+    <div id="clientPortalModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('clientPortalModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <div class="text-center mb-6">
+                <div class="bg-blue-100 text-blue-900 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900">Client Secure Portal</h3>
+                <p class="text-slate-500 text-sm">Enter your registered mobile number for OTP access.</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Mobile Number</label>
+                    <input type="text" placeholder="+91 98765 43210" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+                <button onclick="alert('OTP sent successfully to registered mobile number!');" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition">
+                    Send OTP Verification
+                </button>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- Client OTP Login Modal (Interactive Demo) -->
-  <div id="otpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4">
-    <div class="bg-white max-w-md w-full rounded-2xl p-8 shadow-2xl relative">
-      <button onclick="toggleModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-      <div class="text-center mb-6">
-        <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="smartphone" class="w-6 h-6"></i>
+    <!-- 2. WhatsApp AI Assistant Modal -->
+    <div id="whatsappModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('whatsappModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <div class="flex items-center space-x-3 border-b pb-4 mb-4">
+                <div class="bg-emerald-500 text-white p-2.5 rounded-full"><i class="fa-brands fa-whatsapp text-xl"></i></div>
+                <div>
+                    <h4 class="font-bold text-slate-900">SSVS AI Tax Assistant</h4>
+                    <span class="text-xs text-emerald-600 font-medium">● Online 24/7</span>
+                </div>
+            </div>
+            <div class="bg-slate-100 p-4 rounded-xl h-60 overflow-y-auto mb-4 space-y-3 text-sm">
+                <div class="bg-white p-3 rounded-lg shadow-sm max-w-[80%]">Hello! I am the automated WhatsApp assistant for SSVS Associates. How can I help with your tax query today?</div>
+                <div class="bg-emerald-100 p-3 rounded-lg shadow-sm max-w-[80%] ml-auto">What are the documents required for ITR filing?</div>
+                <div class="bg-white p-3 rounded-lg shadow-sm max-w-[80%]">You will need Form 16, Bank Statements, Investment Proofs (80C/80D), and AIS/TIS statements. Would you like me to book a call with our Senior Partner?</div>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                <button onclick="alert('Message simulated successfully!')" class="bg-emerald-600 text-white px-5 py-2 rounded-xl hover:bg-emerald-500 transition"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
         </div>
-        <h3 class="text-xl font-bold text-slate-900">Client Portal Login</h3>
-        <p class="text-xs text-slate-500 mt-1">Enter your registered Mobile / Email to receive an OTP</p>
-      </div>
-      <form onsubmit="handleOtp(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Mobile Number / Email</label>
-          <input type="text" placeholder="+91 98765 43210" required class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
-        </div>
-        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl text-sm transition">Send One-Time Password (OTP)</button>
-      </form>
     </div>
-  </div>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 py-12 px-6 border-t border-slate-800 text-sm">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="flex items-center gap-3">
-        <div class="bg-brand-600 text-white p-1.5 rounded-lg">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
+    <!-- 3. DSC Management Modal -->
+    <div id="dscModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('dscModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center"><i class="fa-solid fa-key text-purple-600 mr-2"></i> DSC Token Inventory</h3>
+            <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                    <tr class="border-b text-slate-500">
+                        <th class="py-2">Client Name</th>
+                        <th class="py-2">Holder Type</th>
+                        <th class="py-2">Expiry Date</th>
+                        <th class="py-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y text-slate-700">
+                    <tr>
+                        <td class="py-3 font-medium">Acme Corp Pvt Ltd</td>
+                        <td>Director (Class 3)</td>
+                        <td>14 Dec 2026</td>
+                        <td><span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded-full font-semibold">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-medium">Venkata Sai Dheeraj</td>
+                        <td>Individual</td>
+                        <td>22 Nov 2026</td>
+                        <td><span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded-full font-semibold">Expiring Soon</span></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <span class="text-lg font-bold text-white">SSVS Associates</span>
-      </div>
-      <p>© 2026 SSVS Associates AI Practice Automation. All rights reserved.</p>
     </div>
-  </footer>
 
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    <!-- 4. Document Portal Modal -->
+    <div id="docModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('docModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Upload Audit Files</h3>
+            <p class="text-slate-500 text-sm mb-4">Drag & drop tax documents or financial statements below.</p>
+            <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-600 mb-2"></i>
+                <p class="text-sm font-semibold text-slate-700">Click to upload or drag files here</p>
+                <p class="text-xs text-slate-400 mt-1">PDF, Excel, JPG up to 25MB</p>
+            </div>
+        </div>
+    </div>
 
-    // Toggle Modal Functionality
-    function toggleModal() {
-      const modal = document.getElementById('otpModal');
-      modal.classList.toggle('hidden');
-    }
+    <!-- 5. Tax Calendar Modal -->
+    <div id="taxCalendarModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('taxCalendarModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <h3 class="text-xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-calendar-days text-rose-600 mr-2"></i> Upcoming Compliance Deadlines</h3>
+            <ul class="space-y-3 text-sm">
+                <li class="flex justify-between items-center p-3 bg-rose-50 rounded-xl border border-rose-100">
+                    <span class="font-semibold text-slate-800">GSTR-3B Return Filing</span>
+                    <span class="bg-rose-600 text-white text-xs px-2.5 py-1 rounded-full">Due: 20 Nov 2026</span>
+                </li>
+                <li class="flex justify-between items-center p-3 bg-blue-50 rounded-xl border border-blue-100">
+                    <span class="font-semibold text-slate-800">Advance Tax Q3 Installment</span>
+                    <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-full">Due: 15 Dec 2026</span>
+                </li>
+            </ul>
+        </div>
+    </div>
 
-    // Demo Form Submission
-    function handleOtp(e) {
-      e.preventDefault();
-      alert('SSVS Associates Portal Demo: OTP sent to the entered contact details!');
-      toggleModal();
-    }
-  </script>
+    <!-- 6. Invoice Builder Modal -->
+    <div id="invoiceModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('invoiceModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <h3 class="text-xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-file-invoice-dollar text-indigo-600 mr-2"></i> Quick Tax Invoice Generator</h3>
+            <div class="space-y-3">
+                <input type="text" placeholder="Client Company Name" class="w-full px-4 py-2 border rounded-xl text-sm">
+                <input type="number" placeholder="Professional Fee Amount (₹)" class="w-full px-4 py-2 border rounded-xl text-sm">
+                <button onclick="alert('Tax Invoice generated successfully!')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">Generate & Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Modals -->
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+    </script>
 </body>
 </html>
