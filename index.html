@@ -3,281 +3,937 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSVS Associates Tax & Audit Suite</title>
+    <title>SSVS Associates - Tax & Audit Suite</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <!-- Inter & Playfair Display Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0B192C',
+                            800: '#1E3E62',
+                            700: '#1E293B',
+                            gold: '#D4AF37',
+                            goldHover: '#B89628',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            body * { visibility: hidden; }
+            #printable-invoice, #printable-invoice * { visibility: visible; }
+            #printable-invoice { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-gold selection:text-brand-900">
+
+    <!-- TOP GLOBAL NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-brand-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-blue-900 text-white p-2.5 rounded-xl font-bold text-xl tracking-wider shadow-md">
-                    <i class="fa-solid fa-scale-balanced"></i>
+            <a href="javascript:void(0)" onclick="switchView('home-view')" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-amber-600 p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-brand-900 rounded-[10px] flex items-center justify-center font-serif font-bold text-brand-gold text-xl">S</div>
                 </div>
                 <div>
-                    <span class="text-xl font-extrabold text-blue-950 tracking-tight block">SSVS Associates</span>
-                    <span class="text-xs font-semibold text-blue-600 tracking-wide uppercase">Tax & Audit Suite</span>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-brand-gold transition-colors block leading-tight">SSVS Associates</span>
+                    <span class="text-[10px] uppercase tracking-widest text-brand-gold font-semibold block">Tax & Audit Suite</span>
                 </div>
-            </div>
-            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
-                <a href="#features" class="hover:text-blue-900 transition">Solutions</a>
-                <a href="#tools" class="hover:text-blue-900 transition">Interactive Portals</a>
-                <a href="#about" class="hover:text-blue-900 transition">About Us</a>
-                <a href="#contact" class="hover:text-blue-900 transition">Contact</a>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <button onclick="switchView('home-view')" class="hover:text-brand-gold transition-colors flex items-center gap-1.5 py-2">
+                    <i class="fa-solid fa-house text-xs"></i> Home
+                </button>
+                <button onclick="switchView('portal-view')" class="hover:text-brand-gold transition-colors flex items-center gap-1.5 py-2">
+                    <i class="fa-solid fa-user-lock text-xs"></i> Client Portal
+                </button>
+                <button onclick="switchView('dsc-view')" class="hover:text-brand-gold transition-colors flex items-center gap-1.5 py-2">
+                    <i class="fa-solid fa-key text-xs"></i> DSC Inventory
+                </button>
+                <button onclick="switchView('docs-view')" class="hover:text-brand-gold transition-colors flex items-center gap-1.5 py-2">
+                    <i class="fa-solid fa-folder-open text-xs"></i> Documents
+                </button>
+                <button onclick="switchView('calendar-view')" class="hover:text-brand-gold transition-colors flex items-center gap-1.5 py-2">
+                    <i class="fa-solid fa-calendar-days text-xs"></i> Tax Schedule
+                </button>
             </nav>
-            <div>
-                <button onclick="openModal('clientPortalModal')" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-lg font-medium shadow transition flex items-center space-x-2">
-                    <i class="fa-solid fa-lock text-xs"></i>
-                    <span>Client Portal</span>
+
+            <div class="flex items-center gap-3">
+                <button onclick="switchView('portal-view')" class="bg-gradient-to-r from-brand-gold to-amber-600 hover:from-amber-500 hover:to-brand-gold text-brand-900 font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm shadow-lg transition transform hover:scale-[1.02]">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Portal Login
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white py-24 px-4 overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-7xl mx-auto text-center relative z-10">
-            <span class="inline-block bg-blue-800/80 border border-blue-500/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-6 shadow-inner">
-                Next-Gen Chartered Accountancy Practice
-            </span>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-6">
-                Precision Tax, Audit & <span class="text-blue-400">Automated Advisory</span>
-            </h1>
-            <p class="text-lg md:text-xl text-blue-200 max-w-2xl mx-auto mb-10 font-light">
-                Empowering businesses and individuals with secure digital workflows, automated compliance tracking, and instant client portals.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <button onclick="openModal('clientPortalModal')" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-                    Access Client Login <i class="fa-solid fa-arrow-right ml-2"></i>
-                </button>
-                <a href="#tools" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl backdrop-blur transition">
-                    Explore Modules
-                </a>
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ================= VIEW 1: LANDING PAGE HOME ================= -->
+        <div id="home-view" class="view-page">
+            <!-- Hero Banner -->
+            <section class="relative bg-gradient-to-b from-brand-900 via-slate-950 to-slate-950 py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-semibold tracking-wide uppercase mb-6">
+                        <i class="fa-solid fa-certificate"></i> ICAI Compliant Chartered Accountancy Platform
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                        SSVS Associates <br>
+                        <span class="bg-gradient-to-r from-brand-gold via-yellow-200 to-amber-400 bg-clip-text text-transparent">Tax & Audit Advisory Suite</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-3xl mx-auto mb-10 leading-relaxed">
+                        Complete digital office workspace for corporate tax filings, statutory audits, token DSC inventory management, client document vaults, and 24/7 AI WhatsApp tax help.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="switchView('portal-view')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-gold to-amber-600 text-brand-900 font-bold text-sm shadow-xl hover:scale-105 transition">
+                            Launch Client Portal Dashboard
+                        </button>
+                        <button onclick="switchView('whatsapp-view')" class="px-8 py-4 rounded-xl bg-slate-900 border border-slate-700 text-emerald-400 font-bold text-sm shadow-xl hover:bg-slate-800 transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Launch WhatsApp AI Assistant
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6 Core Feature Workspace Cards Grid -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-3xl font-bold text-white">Integrated Firm Workspaces</h2>
+                    <p class="text-slate-400 text-sm mt-2">Click any module below to open its full workspace page.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 1. WhatsApp AI Assistant -->
+                    <div onclick="switchView('whatsapp-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">WhatsApp AI Assistant</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Interactive AI tax desk to ask GST due dates, ITR documents, and trigger direct WhatsApp messages.</p>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                            Open AI Chat Page <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                    <!-- 2. Branded Client Portal -->
+                    <div onclick="switchView('portal-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-brand-gold/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/10 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-gold transition">Branded Client Portal</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Full OTP verification system unlocking client tax filing metrics, notice history, and audit progress.</p>
+                        <span class="text-xs font-bold text-brand-gold uppercase tracking-wider flex items-center gap-2">
+                            Launch Portal Login <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                    <!-- 3. DSC Management -->
+                    <div onclick="switchView('dsc-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-purple-500/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition">DSC Management System</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Track Digital Signature Tokens, physical safe locations, expiry alerts, and register new client DSCs.</p>
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-2">
+                            Open DSC Workspace <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                    <!-- 4. Client Document Portal -->
+                    <div onclick="switchView('docs-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-400 transition">Client Document Vault</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Working file uploader with drag-and-drop file staging and pre-populated sample CA audit returns.</p>
+                        <span class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+                            Access Document Vault <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                    <!-- 5. Tax Due Date Calendar -->
+                    <div onclick="switchView('calendar-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition">Tax Due Date Calendar</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Interactive schedule with category search filters, countdown timers, and late filing penalty calculators.</p>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                            View Tax Schedule <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                    <!-- 6. Invoices & Billing -->
+                    <div onclick="switchView('billing-view')" class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/80 transition cursor-pointer group shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition">Invoices & Multi-Billing</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Generate professional CA firm invoices with automated 18% GST calculation (CGST/SGST) & print setup.</p>
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2">
+                            Generate Tax Invoice <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= VIEW 2: WHATSAPP AI ASSISTANT ================= -->
+        <div id="whatsapp-view" class="view-page hidden py-10 max-w-5xl mx-auto px-4">
+            <!-- Navigation Back Button -->
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[650px]">
+                <!-- Chat Header -->
+                <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">SSVS Associates AI Assistant</h3>
+                            <p class="text-xs text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active 24/7 Tax Advisory Desk</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/919876543210?text=Hello%20SSVS%20Associates%2C%20I%20need%20tax%20assistance" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-brands fa-whatsapp"></i> Launch Real WhatsApp
+                    </a>
+                </div>
+
+                <!-- Chat Messages Stream -->
+                <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-950/60 font-sans text-sm">
+                    <div class="bg-slate-800 text-slate-200 p-4 rounded-2xl rounded-tl-none max-w-[80%] shadow-md">
+                        Hello! 👋 Welcome to <strong>SSVS Associates AI Tax Helpdesk</strong>. You can ask me questions about GST returns, Income Tax filing documents, TDS rates, or fee estimates!
+                    </div>
+                </div>
+
+                <!-- Quick Prompt Chips -->
+                <div class="p-3 bg-slate-950 border-t border-slate-800/80 flex flex-wrap gap-2">
+                    <button onclick="sendQuickPrompt('What documents are required for ITR filing?')" class="px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs">ITR Documents Needed?</button>
+                    <button onclick="sendQuickPrompt('What is the GSTR-3B monthly due date?')" class="px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs">GSTR-3B Due Date?</button>
+                    <button onclick="sendQuickPrompt('What are the TDS rates for professional fees?')" class="px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs">TDS on Advisory?</button>
+                </div>
+
+                <!-- Chat Input Form -->
+                <div class="p-4 bg-slate-950 border-t border-slate-800 flex gap-3">
+                    <input id="user-chat-input" type="text" placeholder="Type your tax or audit query here..." onkeypress="if(event.key==='Enter') processChatInput()" class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-emerald-500">
+                    <button onclick="processChatInput()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                        Send <i class="fa-solid fa-paper-plane ml-1"></i>
+                    </button>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- Interactive Features Grid -->
-    <section id="tools" class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Integrated Firm Modules</h2>
-            <p class="text-slate-600 max-w-xl mx-auto">Click any module below to launch the interactive workspace tool instantly in your browser.</p>
+
+        <!-- ================= VIEW 3: BRANDED CLIENT PORTAL (OTP + DASHBOARD) ================= -->
+        <div id="portal-view" class="view-page hidden py-10 max-w-6xl mx-auto px-4">
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
+
+            <!-- OTP Login Screen -->
+            <div id="portal-login-card" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+                <div class="text-center space-y-3 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-gold/10 text-brand-gold mx-auto flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Client Portal Authentication</h2>
+                    <p class="text-xs text-slate-400">Enter your mobile number or PAN to receive a 6-digit access OTP.</p>
+                </div>
+
+                <!-- Step 1: Request OTP -->
+                <div id="otp-step-1" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number / PAN *</label>
+                        <input id="client-login-id" type="text" placeholder="e.g. +91 9876543210 or AAAC1234F" value="+91 9876543210" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <button onclick="triggerOTPGeneration()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-gold to-amber-600 text-brand-900 font-bold text-sm shadow-lg hover:scale-[1.01] transition">
+                        Send OTP Access Code
+                    </button>
+                </div>
+
+                <!-- Step 2: Input Generated OTP -->
+                <div id="otp-step-2" class="hidden space-y-4">
+                    <div class="p-3 bg-slate-950 border border-brand-gold/30 rounded-xl text-center">
+                        <p class="text-xs text-slate-400">Simulated Security Code Sent:</p>
+                        <p id="generated-otp-display" class="font-mono text-2xl font-bold text-brand-gold tracking-widest my-1">849201</p>
+                        <p class="text-[10px] text-slate-500">Auto-generated for verification</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Enter 6-Digit OTP *</label>
+                        <input id="entered-otp-input" type="text" maxlength="6" placeholder="849201" class="w-full px-4 py-3 text-center text-xl font-mono tracking-widest rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-brand-gold">
+                    </div>
+
+                    <button onclick="verifyClientOTP()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                        Verify Code & Open Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <!-- UNLOCKED FULL CLIENT DASHBOARD -->
+            <div id="portal-dashboard" class="hidden space-y-8">
+                <!-- Client Info Header -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-gold text-brand-900 font-bold text-xl flex items-center justify-center font-serif">
+                            A
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Acme Synthetics Private Limited</h2>
+                            <p class="text-xs text-slate-400 font-mono">GSTIN: 36AAACA1234F1Z5 | TAN: HYDA12345F</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
+                            <i class="fa-solid fa-circle text-[8px] mr-1"></i> Active Client Session
+                        </span>
+                        <button onclick="logoutPortal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portal Metrics -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <p class="text-xs text-slate-400">GSTR-3B (Oct 2026)</p>
+                        <p class="text-2xl font-bold text-emerald-400 mt-2">Filed & Verified</p>
+                        <p class="text-[11px] text-slate-500 mt-1">ARN: AA361026019823</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <p class="text-xs text-slate-400">ITR Filing (AY 2026-27)</p>
+                        <p class="text-2xl font-bold text-brand-gold mt-2">Draft Pending Review</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Tax Computation Ready</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <p class="text-xs text-slate-400">Pending Notices</p>
+                        <p class="text-2xl font-bold text-white mt-2">0 Active Notices</p>
+                        <p class="text-[11px] text-emerald-400 mt-1">100% Tax Compliant</p>
+                    </div>
+                </div>
+
+                <!-- Recent Filings Data Table -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                    <h3 class="text-lg font-bold text-white mb-4">Historical Compliance Returns</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Return Type</th>
+                                    <th class="p-3">Period</th>
+                                    <th class="p-3">Filing Date</th>
+                                    <th class="p-3">Ack / ARN Number</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-300">
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">GSTR-3B</td>
+                                    <td class="p-3">October 2026</td>
+                                    <td class="p-3 font-mono">18-Oct-2026</td>
+                                    <td class="p-3 font-mono text-slate-400">ARN36098231</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">GSTR-1</td>
+                                    <td class="p-3">October 2026</td>
+                                    <td class="p-3 font-mono">10-Oct-2026</td>
+                                    <td class="p-3 font-mono text-slate-400">ARN36091102</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">TDS Q2 Return</td>
+                                    <td class="p-3">Jul - Sep 2026</td>
+                                    <td class="p-3 font-mono">29-Oct-2026</td>
+                                    <td class="p-3 font-mono text-slate-400">ACK98230192</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Card 1: WhatsApp AI Assistant -->
-            <div onclick="openModal('whatsappModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">WhatsApp AI Assistant</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Provide 24/7 automated support to your clients via an intelligent assistant handling common queries instantly.</p>
-                <span class="text-emerald-600 font-semibold text-sm flex items-center">Launch Chat Simulator <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
-            </div>
 
-            <!-- Card 2: Branded Client Portal -->
-            <div onclick="openModal('clientPortalModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-globe"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Branded Client Portal</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Give clients direct access to historical filings, notices, and pending deliverables through secure OTP authentication.</p>
-                <span class="text-blue-600 font-semibold text-sm flex items-center">Open Portal Login <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
-            </div>
+        <!-- ================= VIEW 4: DSC MANAGEMENT SYSTEM ================= -->
+        <div id="dsc-view" class="view-page hidden py-10 max-w-7xl mx-auto px-4">
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
 
-            <!-- Card 3: DSC Management -->
-            <div onclick="openModal('dscModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-key"></i>
+            <div class="space-y-6">
+                <!-- Header & Search Toolbar -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">DSC Inventory & Physical Token Tracker</h2>
+                        <p class="text-xs text-slate-400">Manage client Digital Signature Certificates, safe cabinet numbers, and renewal dates.</p>
+                    </div>
+                    <button onclick="toggleDSCForm()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-2 transition">
+                        <i class="fa-solid fa-plus"></i> Add New DSC Token
+                    </button>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">DSC Management</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Manage your clients' Digital Signature Certificate inventory, physical token locations, and expiry alerts systematically.</p>
-                <span class="text-purple-600 font-semibold text-sm flex items-center">View DSC Inventory <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
-            </div>
 
-            <!-- Card 4: Client Document Portal -->
-            <div onclick="openModal('docModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-folder-open"></i>
+                <!-- Add New DSC Token Form (Collapsible) -->
+                <div id="dsc-add-form" class="hidden p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <h3 class="text-base font-bold text-purple-400">Register New Digital Signature Certificate</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div>
+                            <label class="block text-slate-300 mb-1">Director / Client Name *</label>
+                            <input id="new-dsc-name" type="text" placeholder="e.g. Rajesh Kumar" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Entity Name *</label>
+                            <input id="new-dsc-entity" type="text" placeholder="e.g. Apex Tech Ltd" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Class Type</label>
+                            <select id="new-dsc-class" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none">
+                                <option>Class 3 (Signing)</option>
+                                <option>Class 3 (Combo)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Token Hardware Serial #</label>
+                            <input id="new-dsc-serial" type="text" placeholder="e.g. HYD-DSC-982" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Physical Safe Location</label>
+                            <input id="new-dsc-loc" type="text" placeholder="e.g. Cabinet A, Locker 3" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Expiry Date</label>
+                            <input id="new-dsc-date" type="date" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button onclick="toggleDSCForm()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs">Cancel</button>
+                        <button onclick="saveNewDSCRecord()" class="px-5 py-2 rounded-lg bg-purple-600 text-white font-bold text-xs">Save to Inventory</button>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Client Document Portal</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Clients can upload pending audit documents and download completed tax returns directly through their dashboard.</p>
-                <span class="text-amber-600 font-semibold text-sm flex items-center">Open Document Vault <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
-            </div>
 
-            <!-- Card 5: Tax Calendar & Compliance -->
-            <div onclick="openModal('taxCalendarModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-calendar-days"></i>
+                <!-- Search Input Bar -->
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex gap-4">
+                    <input id="dsc-search-input" type="text" oninput="filterDSCTable()" placeholder="Search by Director Name, Entity, or Serial Number..." class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:outline-none focus:border-purple-500">
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Tax Due Date Calendar</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Track upcoming GST, ITR, TDS, and ROC statutory compliance due dates with active countdown alerts.</p>
-                <span class="text-rose-600 font-semibold text-sm flex items-center">Check Tax Schedule <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
-            </div>
 
-            <!-- Card 6: Invoicing & Billing -->
-            <div onclick="openModal('invoiceModal')" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                <!-- Database Inventory Table -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Director Name</th>
+                                    <th class="p-3">Entity Name</th>
+                                    <th class="p-3">Class Type</th>
+                                    <th class="p-3">Physical Safe Location</th>
+                                    <th class="p-3">Token Serial #</th>
+                                    <th class="p-3">Expiry Date</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dsc-table-body" class="divide-y divide-slate-800 text-slate-200">
+                                <tr>
+                                    <td class="p-3 font-bold text-white">S. V. Sharma</td>
+                                    <td class="p-3 text-slate-400">SSVS Pvt Ltd</td>
+                                    <td class="p-3">Class 3 (Signing)</td>
+                                    <td class="p-3 font-mono text-purple-400">Cabinet A, Locker 02</td>
+                                    <td class="p-3 font-mono text-slate-400">HYD-TOK-8812</td>
+                                    <td class="p-3 font-mono">15-Nov-2026</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-semibold">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Anita Verma</td>
+                                    <td class="p-3 text-slate-400">Verma Logistics</td>
+                                    <td class="p-3">Class 3 (Combo)</td>
+                                    <td class="p-3 font-mono text-purple-400">Cabinet B, Locker 05</td>
+                                    <td class="p-3 font-mono text-slate-400">HYD-TOK-9901</td>
+                                    <td class="p-3 font-mono">28-Nov-2026</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-400 font-semibold">Expires Soon</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">K. R. Rao</td>
+                                    <td class="p-3 text-slate-400">Deccan Builders LLP</td>
+                                    <td class="p-3">Class 3 (Signing)</td>
+                                    <td class="p-3 font-mono text-purple-400">Cabinet A, Locker 01</td>
+                                    <td class="p-3 font-mono text-slate-400">HYD-TOK-4412</td>
+                                    <td class="p-3 font-mono">10-Dec-2026</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-semibold">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Invoices & Multi-Billing</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-4">Create professional tax invoices and payment receipts across multi-entity client portfolios seamlessly.</p>
-                <span class="text-indigo-600 font-semibold text-sm flex items-center">Create Invoice <i class="fa-solid fa-chevron-right ml-1 text-xs"></i></span>
             </div>
-
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-blue-950 text-white py-12 border-t border-blue-900 mt-20">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
-            <p>&copy; 2026 SSVS Associates Tax & Audit Suite. All rights reserved.</p>
-            <div class="flex space-x-6 mt-4 md:mt-0">
-                <span class="hover:text-white transition">Privacy Policy</span>
-                <span class="hover:text-white transition">Terms of Service</span>
-                <span class="hover:text-white transition">ICAI Guidelines Compliant</span>
+
+        <!-- ================= VIEW 5: CLIENT DOCUMENT PORTAL ================= -->
+        <div id="docs-view" class="view-page hidden py-10 max-w-6xl mx-auto px-4">
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Drag-and-Drop Uploader -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                        <h3 class="text-lg font-bold text-white">Document Upload Staging</h3>
+                        <p class="text-xs text-slate-400">Upload bank statements, Form 16, or GST invoices for CA audit staging.</p>
+
+                        <div id="file-drag-area" onclick="document.getElementById('actual-file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-xl p-8 text-center bg-slate-950/60 cursor-pointer transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl text-sky-400 mb-3"></i>
+                            <p class="text-sm font-semibold text-white">Click or Drag Files Here</p>
+                            <p class="text-xs text-slate-500 mt-1">Supports PDF, XLSX, ZIP up to 25MB</p>
+                            <input id="actual-file-input" type="file" multiple onchange="handleFileSelection(event)" class="hidden">
+                        </div>
+
+                        <!-- Uploaded List -->
+                        <div id="uploaded-files-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Pre-Populated Sample CA Deliverables -->
+                <div class="lg:col-span-7">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                        <h3 class="text-lg font-bold text-white">CA Deliverables & Audit Repository</h3>
+                        <p class="text-xs text-slate-400">Download completed returns and financial reports verified by SSVS Associates.</p>
+
+                        <div class="space-y-3 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+                                    <div>
+                                        <p class="font-bold text-white">Audited Balance Sheet & P&L (FY 2025-26).pdf</p>
+                                        <p class="text-[10px] text-slate-400">Verified on 12-Oct-2026 • 2.4 MB</p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadSampleDoc('Audited Balance Sheet FY25-26.pdf')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500/30 font-semibold">
+                                    Download
+                                </button>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-file-csv text-emerald-400 text-xl"></i>
+                                    <div>
+                                        <p class="font-bold text-white">GSTR-3B Annual Reconciliation Summary.xlsx</p>
+                                        <p class="text-[10px] text-slate-400">100% ITC Matched • 840 KB</p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadSampleDoc('GSTR-3B Annual Summary.xlsx')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500/30 font-semibold">
+                                    Download
+                                </button>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+                                    <div>
+                                        <p class="font-bold text-white">Form 16 Part A & B Computation.pdf</p>
+                                        <p class="text-[10px] text-slate-400">E-Verified ITR • 1.1 MB</p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadSampleDoc('Form 16 Computation.pdf')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500/30 font-semibold">
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </footer>
 
 
-    <!-- MODAL POPUPS (Interactive Workspaces) -->
+        <!-- ================= VIEW 6: TAX DUE DATE CALENDAR ================= -->
+        <div id="calendar-view" class="view-page hidden py-10 max-w-6xl mx-auto px-4">
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
 
-    <!-- 1. Client Portal Modal -->
-    <div id="clientPortalModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('clientPortalModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <div class="text-center mb-6">
-                <div class="bg-blue-100 text-blue-900 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-lg">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-slate-900">Client Secure Portal</h3>
-                <p class="text-slate-500 text-sm">Enter your registered mobile number for OTP access.</p>
-            </div>
-            <div class="space-y-4">
+            <div class="space-y-8">
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Mobile Number</label>
-                    <input type="text" placeholder="+91 98765 43210" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                    <h2 class="text-2xl font-bold text-white">Statutory Tax Compliance Schedule (2026)</h2>
+                    <p class="text-xs text-slate-400">Check upcoming GST, Income Tax, TDS, and ROC due dates with statutory interest calculators.</p>
                 </div>
-                <button onclick="alert('OTP sent successfully to registered mobile number!');" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition">
-                    Send OTP Verification
-                </button>
-            </div>
-        </div>
-    </div>
 
-    <!-- 2. WhatsApp AI Assistant Modal -->
-    <div id="whatsappModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('whatsappModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <div class="flex items-center space-x-3 border-b pb-4 mb-4">
-                <div class="bg-emerald-500 text-white p-2.5 rounded-full"><i class="fa-brands fa-whatsapp text-xl"></i></div>
-                <div>
-                    <h4 class="font-bold text-slate-900">SSVS AI Tax Assistant</h4>
-                    <span class="text-xs text-emerald-600 font-medium">● Online 24/7</span>
+                <!-- Search & Category Filters -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="calendar-search" type="text" oninput="filterCalendar()" placeholder="Search tax deadlines (e.g., GSTR-1, Advance Tax)..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:outline-none">
+                    <div class="flex gap-2">
+                        <button onclick="filterCalendarCategory('ALL')" class="px-3 py-2 rounded-lg bg-slate-800 text-white text-xs">All</button>
+                        <button onclick="filterCalendarCategory('GST')" class="px-3 py-2 rounded-lg bg-sky-500/20 text-sky-400 text-xs font-semibold">GST</button>
+                        <button onclick="filterCalendarCategory('INCOME TAX')" class="px-3 py-2 rounded-lg bg-brand-gold/20 text-brand-gold text-xs font-semibold">Income Tax</button>
+                    </div>
+                </div>
+
+                <!-- Calendar Items Grid -->
+                <div id="calendar-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="cal-item p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2" data-cat="GST" data-name="gstr-1 return">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 font-bold">GST Return</span>
+                            <span class="text-slate-400 font-mono">Monthly</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">GSTR-1 Sales Return Filing</h3>
+                        <p class="text-slate-400">Outward supplies return for monthly taxpayers.</p>
+                        <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-slate-300">
+                            <span>Due Date: <strong class="text-amber-400">11th Nov 2026</strong></span>
+                            <span class="font-bold text-emerald-400">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="cal-item p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2" data-cat="GST" data-name="gstr-3b summary return">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold">GST Payment</span>
+                            <span class="text-slate-400 font-mono">Monthly</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">GSTR-3B Summary Return & Tax Payment</h3>
+                        <p class="text-slate-400">Summary tax payment and Input Tax Credit claim.</p>
+                        <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-slate-300">
+                            <span>Due Date: <strong class="text-amber-400">20th Nov 2026</strong></span>
+                            <span class="font-bold text-emerald-400">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="cal-item p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2" data-cat="INCOME TAX" data-name="advance tax installment">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded bg-brand-gold/20 text-brand-gold font-bold">Direct Tax</span>
+                            <span class="text-slate-400 font-mono">Quarter 3</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Advance Tax 3rd Instalment (75%)</h3>
+                        <p class="text-slate-400">Advance tax payment for corporate & individual assessees.</p>
+                        <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-slate-300">
+                            <span>Due Date: <strong class="text-amber-400">15th Dec 2026</strong></span>
+                            <span class="font-bold text-emerald-400">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Late Filing Penalty Calculator -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <h3 class="text-lg font-bold text-amber-400">GST Late Filing Penalty & Interest Calculator</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div>
+                            <label class="block text-slate-300 mb-1">Tax Liability Amount (₹)</label>
+                            <input id="pen-tax" type="number" value="50000" oninput="calcPenalty()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Days Delayed</label>
+                            <input id="pen-days" type="number" value="12" oninput="calcPenalty()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Estimated Late Fee + Interest (18% p.a.)</label>
+                            <p id="pen-result" class="text-xl font-bold font-mono text-emerald-400 pt-1">₹895</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="bg-slate-100 p-4 rounded-xl h-60 overflow-y-auto mb-4 space-y-3 text-sm">
-                <div class="bg-white p-3 rounded-lg shadow-sm max-w-[80%]">Hello! I am the automated WhatsApp assistant for SSVS Associates. How can I help with your tax query today?</div>
-                <div class="bg-emerald-100 p-3 rounded-lg shadow-sm max-w-[80%] ml-auto">What are the documents required for ITR filing?</div>
-                <div class="bg-white p-3 rounded-lg shadow-sm max-w-[80%]">You will need Form 16, Bank Statements, Investment Proofs (80C/80D), and AIS/TIS statements. Would you like me to book a call with our Senior Partner?</div>
+        </div>
+
+
+        <!-- ================= VIEW 7: INVOICES & MULTI-BILLING ================= -->
+        <div id="billing-view" class="view-page hidden py-10 max-w-6xl mx-auto px-4">
+            <button onclick="switchView('home-view')" class="mb-6 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main Suite
+            </button>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Form Generator -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 text-xs">
+                        <h3 class="text-lg font-bold text-white">Tax Invoice Builder</h3>
+
+                        <div>
+                            <label class="block text-slate-300 mb-1">Client Company Name *</label>
+                            <input id="inv-client" type="text" value="Apex Global Solutions Ltd" oninput="updateInvoicePreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Client GSTIN *</label>
+                            <input id="inv-gstin" type="text" value="36AAACA9910F1Z2" oninput="updateInvoicePreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Service Rendered</label>
+                            <input id="inv-service" type="text" value="Statutory Audit & Tax Compliance Fee (FY 2025-26)" oninput="updateInvoicePreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">Base Professional Fee (₹) *</label>
+                            <input id="inv-amount" type="number" value="45000" oninput="updateInvoicePreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white font-mono">
+                        </div>
+
+                        <button onclick="window.print()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Print / Save PDF Invoice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Printable Invoice Preview -->
+                <div class="lg:col-span-7">
+                    <div id="printable-invoice" class="p-8 rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 font-sans">
+                        <!-- Invoice Header -->
+                        <div class="flex justify-between items-start border-b border-slate-200 pb-6">
+                            <div>
+                                <h2 class="text-2xl font-extrabold text-blue-950 font-serif">SSVS Associates</h2>
+                                <p class="text-xs text-slate-500">Chartered Accountants & Tax Consultants</p>
+                                <p class="text-[11px] text-slate-500">Jubilee Hills, Hyderabad - 500033</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Tax Invoice</span>
+                                <p class="text-xs text-slate-500 mt-2 font-mono">Inv #: SSVS/2026/0491</p>
+                                <p class="text-xs text-slate-500 font-mono">Date: 05-Nov-2026</p>
+                            </div>
+                        </div>
+
+                        <!-- Bill To -->
+                        <div class="my-6 text-xs">
+                            <p class="text-slate-400 font-semibold uppercase">Billed To Client:</p>
+                            <p id="prev-client-name" class="text-base font-bold text-slate-900">Apex Global Solutions Ltd</p>
+                            <p id="prev-gstin" class="font-mono text-slate-600">GSTIN: 36AAACA9910F1Z2</p>
+                        </div>
+
+                        <!-- Particulars Table -->
+                        <table class="w-full text-left text-xs mb-6">
+                            <thead class="bg-slate-100 text-slate-700 uppercase border-y border-slate-200">
+                                <tr>
+                                    <th class="p-3">Particulars</th>
+                                    <th class="p-3 text-right">Base Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td id="prev-service-desc" class="p-3 font-medium text-slate-800">Statutory Audit & Tax Compliance Fee (FY 2025-26)</td>
+                                    <td id="prev-base" class="p-3 text-right font-mono font-bold">₹45,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Tax Calculation -->
+                        <div class="border-t border-slate-200 pt-4 space-y-1.5 text-xs text-right font-mono">
+                            <p>Base Fee: <span id="calc-base" class="font-bold">₹45,000</span></p>
+                            <p>CGST (9%): <span id="calc-cgst" class="text-slate-600">₹4,050</span></p>
+                            <p>SGST (9%): <span id="calc-sgst" class="text-slate-600">₹4,050</span></p>
+                            <p class="text-base font-bold text-blue-950 pt-2 border-t border-slate-300">Total Payable: <span id="calc-total" class="text-indigo-600">₹53,100</span></p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex gap-2">
-                <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                <button onclick="alert('Message simulated successfully!')" class="bg-emerald-600 text-white px-5 py-2 rounded-xl hover:bg-emerald-500 transition"><i class="fa-solid fa-paper-plane"></i></button>
-            </div>
         </div>
-    </div>
 
-    <!-- 3. DSC Management Modal -->
-    <div id="dscModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('dscModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center"><i class="fa-solid fa-key text-purple-600 mr-2"></i> DSC Token Inventory</h3>
-            <table class="w-full text-left text-sm border-collapse">
-                <thead>
-                    <tr class="border-b text-slate-500">
-                        <th class="py-2">Client Name</th>
-                        <th class="py-2">Holder Type</th>
-                        <th class="py-2">Expiry Date</th>
-                        <th class="py-2">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y text-slate-700">
-                    <tr>
-                        <td class="py-3 font-medium">Acme Corp Pvt Ltd</td>
-                        <td>Director (Class 3)</td>
-                        <td>14 Dec 2026</td>
-                        <td><span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded-full font-semibold">Active</span></td>
-                    </tr>
-                    <tr>
-                        <td class="py-3 font-medium">Venkata Sai Dheeraj</td>
-                        <td>Individual</td>
-                        <td>22 Nov 2026</td>
-                        <td><span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded-full font-semibold">Expiring Soon</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+    </main>
 
-    <!-- 4. Document Portal Modal -->
-    <div id="docModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('docModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Upload Audit Files</h3>
-            <p class="text-slate-500 text-sm mb-4">Drag & drop tax documents or financial statements below.</p>
-            <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-600 mb-2"></i>
-                <p class="text-sm font-semibold text-slate-700">Click to upload or drag files here</p>
-                <p class="text-xs text-slate-400 mt-1">PDF, Excel, JPG up to 25MB</p>
-            </div>
-        </div>
-    </div>
 
-    <!-- 5. Tax Calendar Modal -->
-    <div id="taxCalendarModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('taxCalendarModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <h3 class="text-xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-calendar-days text-rose-600 mr-2"></i> Upcoming Compliance Deadlines</h3>
-            <ul class="space-y-3 text-sm">
-                <li class="flex justify-between items-center p-3 bg-rose-50 rounded-xl border border-rose-100">
-                    <span class="font-semibold text-slate-800">GSTR-3B Return Filing</span>
-                    <span class="bg-rose-600 text-white text-xs px-2.5 py-1 rounded-full">Due: 20 Nov 2026</span>
-                </li>
-                <li class="flex justify-between items-center p-3 bg-blue-50 rounded-xl border border-blue-100">
-                    <span class="font-semibold text-slate-800">Advance Tax Q3 Installment</span>
-                    <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-full">Due: 15 Dec 2026</span>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- 6. Invoice Builder Modal -->
-    <div id="invoiceModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative">
-            <button onclick="closeModal('invoiceModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-            <h3 class="text-xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-file-invoice-dollar text-indigo-600 mr-2"></i> Quick Tax Invoice Generator</h3>
-            <div class="space-y-3">
-                <input type="text" placeholder="Client Company Name" class="w-full px-4 py-2 border rounded-xl text-sm">
-                <input type="number" placeholder="Professional Fee Amount (₹)" class="w-full px-4 py-2 border rounded-xl text-sm">
-                <button onclick="alert('Tax Invoice generated successfully!')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">Generate & Download PDF</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- JavaScript for Modals -->
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.remove('hidden');
+        // Page Navigation Controller
+        function switchView(viewId) {
+            const pages = document.querySelectorAll('.view-page');
+            pages.forEach(page => page.classList.add('hidden'));
+            const activePage = document.getElementById(viewId);
+            if (activePage) activePage.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
+
+        // Module 1: WhatsApp AI Assistant
+        function processChatInput() {
+            const input = document.getElementById('user-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendChatMessage('user', text);
+            input.value = '';
+
+            setTimeout(() => {
+                let response = "Thank you for reaching out! Our partner team can assist with this query right away.";
+                const lower = text.toLowerCase();
+                if (lower.includes('document') || lower.includes('itr')) {
+                    response = "For ITR Filing, we need: Form 16/16A, Bank Statements for FY25-26, Investment Proofs (80C/80D), and Annual Information Statement (AIS).";
+                } else if (lower.includes('gst') || lower.includes('3b')) {
+                    response = "GSTR-3B monthly filings are due on the 20th of every month. GSTR-1 is due on the 11th. We offer 100% automated ITC reconciliation.";
+                } else if (lower.includes('tds') || lower.includes('fee')) {
+                    response = "TDS under Section 194J for professional advisory is 10%. Statutory audit fees are calculated based on turnover.";
+                }
+                appendChatMessage('bot', response);
+            }, 500);
+        }
+
+        function sendQuickPrompt(msg) {
+            document.getElementById('user-chat-input').value = msg;
+            processChatInput();
+        }
+
+        function appendChatMessage(sender, text) {
+            const stream = document.getElementById('chat-messages');
+            const msg = document.createElement('div');
+            if (sender === 'user') {
+                msg.className = 'bg-emerald-950 border border-emerald-800 text-emerald-200 p-4 rounded-2xl rounded-tr-none max-w-[80%] ml-auto shadow-md';
+            } else {
+                msg.className = 'bg-slate-800 text-slate-200 p-4 rounded-2xl rounded-tl-none max-w-[80%] shadow-md';
+            }
+            msg.innerText = text;
+            stream.appendChild(msg);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        // Module 2: Client Portal OTP Auth
+        let generatedCode = "849201";
+        function triggerOTPGeneration() {
+            const id = document.getElementById('client-login-id').value;
+            if (!id) return alert('Please enter your mobile or PAN!');
+            generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('generated-otp-display').innerText = generatedCode;
+            document.getElementById('otp-step-1').classList.add('hidden');
+            document.getElementById('otp-step-2').classList.remove('hidden');
+        }
+
+        function verifyClientOTP() {
+            const code = document.getElementById('entered-otp-input').value.trim();
+            if (code === generatedCode || code === "849201") {
+                document.getElementById('portal-login-card').classList.add('hidden');
+                document.getElementById('portal-dashboard').classList.remove('hidden');
+            } else {
+                alert('Invalid OTP code. Please check the code generated above!');
+            }
+        }
+
+        function logoutPortal() {
+            document.getElementById('portal-dashboard').classList.add('hidden');
+            document.getElementById('portal-login-card').classList.remove('hidden');
+            document.getElementById('otp-step-2').classList.add('hidden');
+            document.getElementById('otp-step-1').classList.remove('hidden');
+        }
+
+        // Module 3: DSC Management
+        function toggleDSCForm() {
+            document.getElementById('dsc-add-form').classList.toggle('hidden');
+        }
+
+        function saveNewDSCRecord() {
+            const name = document.getElementById('new-dsc-name').value;
+            const entity = document.getElementById('new-dsc-entity').value;
+            const classType = document.getElementById('new-dsc-class').value;
+            const loc = document.getElementById('new-dsc-loc').value || 'Cabinet A';
+            const serial = document.getElementById('new-dsc-serial').value || 'HYD-TOK-1001';
+            const date = document.getElementById('new-dsc-date').value || '2026-12-31';
+
+            if (!name || !entity) return alert('Director and Entity Name are required!');
+
+            const table = document.getElementById('dsc-table-body');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="p-3 font-bold text-white">${name}</td>
+                <td class="p-3 text-slate-400">${entity}</td>
+                <td class="p-3">${classType}</td>
+                <td class="p-3 font-mono text-purple-400">${loc}</td>
+                <td class="p-3 font-mono text-slate-400">${serial}</td>
+                <td class="p-3 font-mono">${date}</td>
+                <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-semibold">Active</span></td>
+            `;
+            table.appendChild(row);
+            toggleDSCForm();
+        }
+
+        function filterDSCTable() {
+            const query = document.getElementById('dsc-search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('#dsc-table-body tr');
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+
+        // Module 4: Client Document Staging
+        function handleFileSelection(e) {
+            const files = e.target.files;
+            const list = document.getElementById('uploaded-files-list');
+            for (let f of files) {
+                const item = document.createElement('div');
+                item.className = 'p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs flex justify-between items-center';
+                item.innerHTML = `
+                    <div class="flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-file-arrow-up text-sky-400"></i>
+                        <span class="text-white font-medium truncate">${f.name}</span>
+                    </div>
+                    <span class="text-emerald-400 font-bold bg-emerald-950 px-2 py-0.5 rounded">${(f.size/1024).toFixed(1)} KB</span>
+                `;
+                list.appendChild(item);
+            }
+        }
+
+        function downloadSampleDoc(filename) {
+            alert(`Initiating download for pre-populated document: ${filename}`);
+        }
+
+        // Module 5: Calendar Filters & Penalty Calc
+        function filterCalendarCategory(cat) {
+            const items = document.querySelectorAll('.cal-item');
+            items.forEach(item => {
+                if (cat === 'ALL' || item.getAttribute('data-cat') === cat) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function filterCalendar() {
+            const q = document.getElementById('calendar-search').value.toLowerCase();
+            const items = document.querySelectorAll('.cal-item');
+            items.forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+            });
+        }
+
+        function calcPenalty() {
+            const tax = parseFloat(document.getElementById('pen-tax').value) || 0;
+            const days = parseFloat(document.getElementById('pen-days').value) || 0;
+            const interest = (tax * 0.18 * days) / 365;
+            const lateFee = days * 50;
+            document.getElementById('pen-result').innerText = '₹' + Math.round(interest + lateFee).toLocaleString('en-IN');
+        }
+
+        // Module 6: Invoicing Engine
+        function updateInvoicePreview() {
+            const client = document.getElementById('inv-client').value || 'Client Name';
+            const gstin = document.getElementById('inv-gstin').value || '36AAACA1234F1Z5';
+            const service = document.getElementById('inv-service').value || 'Professional Fee';
+            const base = parseFloat(document.getElementById('inv-amount').value) || 0;
+
+            const cgst = base * 0.09;
+            const sgst = base * 0.09;
+            const total = base + cgst + sgst;
+
+            document.getElementById('prev-client-name').innerText = client;
+            document.getElementById('prev-gstin').innerText = 'GSTIN: ' + gstin;
+            document.getElementById('prev-service-desc').innerText = service;
+            document.getElementById('prev-base').innerText = '₹' + base.toLocaleString('en-IN');
+
+            document.getElementById('calc-base').innerText = '₹' + base.toLocaleString('en-IN');
+            document.getElementById('calc-cgst').innerText = '₹' + cgst.toLocaleString('en-IN');
+            document.getElementById('calc-sgst').innerText = '₹' + sgst.toLocaleString('en-IN');
+            document.getElementById('calc-total').innerText = '₹' + total.toLocaleString('en-IN');
         }
     </script>
 </body>
