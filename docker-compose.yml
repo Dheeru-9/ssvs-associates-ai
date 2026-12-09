@@ -1,0 +1,32 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: ssvs-backend
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./backend/ssvs_local.db}
+      - STORAGE_LOCAL_VAULT=/app/backend/storage_vault
+    volumes:
+      - ssvs_vault:/app/backend/storage_vault
+      - ssvs_logs:/app/backend/logs
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: ssvs-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  ssvs_vault:
+  ssvs_logs:

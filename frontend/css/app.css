@@ -1,0 +1,108 @@
+/* SSVS Associates — Corporate & Practice Management Design System */
+:root {
+    --brand-navy: #0B192C;
+    --brand-slate: #0F172A;
+    --brand-gold: #D4AF37;
+    --brand-gold-hover: #B89628;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #020617;
+    color: #F1F5F9;
+}
+
+.hidden {
+    display: none;
+}
+@media (min-width: 1024px) {
+    .lg\:flex {
+        display: flex !important;
+    }
+    .lg\:hidden {
+        display: none !important;
+    }
+}
+
+.font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom scrollbar for dark workspace */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #020617;
+}
+::-webkit-scrollbar-thumb {
+    background: #1E293B;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* Reusable buttons & inputs */
+.btn-gold {
+    background: linear-gradient(135deg, #D4AF37, #D97706);
+    color: #0B192C;
+    font-weight: 700;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-gold:hover {
+    filter: brightness(1.06);
+}
+.btn-gold:active {
+    transform: scale(0.98);
+}
+
+.ssvs-card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #1E293B;
+    border-radius: 1rem;
+}
+
+.ssvs-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.625rem;
+    background-color: #020617;
+    border: 1px solid #1E293B;
+    color: #F8FAFC;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease;
+}
+.ssvs-input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+.nav-item-active {
+    background: rgba(212, 175, 55, 0.14);
+    color: #D4AF37;
+    border-left: 3px solid #D4AF37;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+/* Print handling for invoices */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printable-invoice, #printable-invoice * {
+        visibility: visible;
+    }
+    #printable-invoice {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
